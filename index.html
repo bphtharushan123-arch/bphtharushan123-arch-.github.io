@@ -28,7 +28,7 @@
         }
 
         body {
-            font-family: 'Plus Jakarta+Sans', 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: var(--bg-deep);
             color: var(--text-main);
             min-height: 100vh;
@@ -119,6 +119,15 @@
         .nav-btn.primary:hover {
             background: #e01b3d;
             box-shadow: 0 6px 20px rgba(255, 42, 77, 0.4);
+        }
+
+        /* Hidden by default for regular visitors */
+        .admin-only {
+            display: none !important;
+        }
+
+        body.admin-unlocked .admin-only {
+            display: flex !important;
         }
 
         /* Main Container */
@@ -282,6 +291,25 @@
             background: rgba(255, 42, 77, 0.1);
             border-color: rgba(255, 42, 77, 0.3);
             color: var(--accent-red);
+        }
+
+        .delete-card-btn {
+            background: rgba(255, 42, 77, 0.15);
+            border: 1px solid rgba(255, 42, 77, 0.3);
+            color: var(--accent-red);
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+
+        .delete-card-btn:hover {
+            background: var(--accent-red);
+            color: #fff;
         }
 
         .card h3 {
@@ -467,12 +495,13 @@
     <!-- Header -->
     <header>
         <a href="#" class="brand">
-            <div class="brand-logo">Ⓣ</div>
+            <div class="brand-logo">T</div>
             <div class="brand-text">THE <span>THARUSHAN</span></div>
         </a>
         <div class="header-actions">
-            <a href="https://www.youtube.com/@TheTharushan" target="_blank" class="nav-btn">📺 YouTube</a>
-            <button class="nav-btn primary" onclick="toggleDrawer()">+ Add Link</button>
+            <a href="https://www.youtube.com/@TheTharushan" target="_blank" class="nav-btn primary">▶ Subscribe on YouTube</a>
+            <!-- Hidden until Admin Mode is unlocked -->
+            <button class="nav-btn admin-only" onclick="toggleDrawer()">+ Add Link</button>
         </div>
     </header>
 
@@ -502,11 +531,11 @@
         <main class="grid" id="cardsGrid"></main>
     </div>
 
-    <!-- Slide-out Drawer for Adding Links -->
+    <!-- Slide-out Drawer for Adding Links (Admin Only) -->
     <div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer()"></div>
     <div class="drawer" id="linkDrawer">
         <div class="drawer-header">
-            <h3>Add New Tutorial or Mod</h3>
+            <h3>Admin // Manage Links</h3>
             <button class="close-drawer" onclick="toggleDrawer()">✕</button>
         </div>
         <div class="form-group">
@@ -533,8 +562,9 @@
             <label>Short Description</label>
             <textarea id="newDesc" rows="3" placeholder="Brief summary of the video or mod..."></textarea>
         </div>
-        <button class="nav-btn primary" style="width: 100%; justify-content: center; margin-bottom: 12px;" onclick="addNewItem()">Add to Website</button>
-        <button class="nav-btn" style="width: 100%; justify-content: center;" onclick="exportData()">Copy Code for GitHub</button>
+        <button class="nav-btn primary" style="width: 100%; justify-content: center; margin-bottom: 12px;" onclick="addNewItem()">+ Add Card to Preview</button>
+        <button class="nav-btn" style="width: 100%; justify-content: center; margin-bottom: 12px;" onclick="exportData()">📋 Copy Code for GitHub</button>
+        <button class="nav-btn" style="width: 100%; justify-content: center; color: #9e9ea6;" onclick="resetPreview()">↺ Reset Preview to Live Site</button>
     </div>
 
     <footer>
@@ -549,35 +579,53 @@
             {
                 title: "How to Download & Install GTA San Andreas on PC",
                 category: "tutorial",
-                tag: "Tutorial / GTA San Andreas",
-                description: "ගේම් එක දාගන්න විදිහ Youtube එකේ කියලා දෙන්න බැහැ ඒ නිසා මම whatsapp චැනල් එකට විඩියෝ එකක් දාලා තියෙනව ඒක බලන්න.",
-                youtubeLink: "https://youtu.be/HWUsv3SFUss",
-                modLink: "https://whatsapp.com/channel/0029VbDuAFO5q08hilINab47"
+                tag: "Tutorial // GTA",
+                description: "Complete step-by-step installation guide to run GTA San Andreas smoothly on PC.",
+                youtubeLink: "https://www.youtube.com/@TheTharushan",
+                modLink: ""
             },
             {
-                title: " GTA San Andreas එකට Mods ගන්න පුළුවන් සුපිරි Websites 4ක්! 🔥",
-                category: "Game Mod",
-                tag: "GTA San Andreas Mods ",
+                title: "GTA San Andreas Sinhala Mods Collection",
+                category: "mod",
+                tag: "Mod Pack",
                 description: "Amazing custom vehicle and graphics mods explained clearly in Sinhala.",
-                youtubeLink: "https://youtu.be/XmrqyjYc_jM",
-                modLink: ""
+                youtubeLink: "https://www.youtube.com/@TheTharushan",
+                modLink: "https://www.mediafire.com"
             },
             {
                 title: "How to Download & Install WinRAR",
                 category: "software",
                 tag: "Utility Guide",
                 description: "Learn how to setup WinRAR and extract RAR/ZIP mod archives without errors.",
-                youtubeLink: "https://youtu.be/TkSvt_Rkd5w",
+                youtubeLink: "https://www.youtube.com/@TheTharushan",
                 modLink: ""
             }
         ];
         // =========================================================================
 
-        // Load saved local items if any
-        const savedStorage = localStorage.getItem('tharushan_pro_hub');
-        if (savedStorage) {
-            siteData = JSON.parse(savedStorage);
+        const defaultSiteData = JSON.parse(JSON.stringify(siteData));
+
+        // Unlock Admin Mode via URL (?admin=true) or Ctrl + Shift + A
+        function enableAdminMode() {
+            document.body.classList.add('admin-unlocked');
+            const savedStorage = localStorage.getItem('tharushan_pro_hub');
+            if (savedStorage) {
+                siteData = JSON.parse(savedStorage);
+                renderCards();
+            }
         }
+
+        if (new URLSearchParams(window.location.search).get('admin') === 'true') {
+            enableAdminMode();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
+                e.preventDefault();
+                enableAdminMode();
+                toggleDrawer();
+            }
+        });
 
         let currentCategory = 'all';
 
@@ -605,7 +653,7 @@
                 return matchesCategory && matchesSearch;
             });
 
-            filtered.forEach(item => {
+            filtered.forEach((item, index) => {
                 const card = document.createElement('div');
                 card.className = 'card';
 
@@ -621,6 +669,7 @@
                     <div>
                         <div class="card-top">
                             <span class="card-tag ${item.category === 'mod' ? 'highlight' : ''}">${item.tag || item.category}</span>
+                            <button class="delete-card-btn admin-only" onclick="deleteItem(${index})" title="Remove card">✕</button>
                         </div>
                         <h3>${item.title}</h3>
                         <p>${item.description}</p>
@@ -664,10 +713,23 @@
             renderCards();
         }
 
+        function deleteItem(index) {
+            siteData.splice(index, 1);
+            localStorage.setItem('tharushan_pro_hub', JSON.stringify(siteData));
+            renderCards();
+        }
+
+        function resetPreview() {
+            localStorage.removeItem('tharushan_pro_hub');
+            siteData = JSON.parse(JSON.stringify(defaultSiteData));
+            renderCards();
+            alert('Preview reset to match your live GitHub code!');
+        }
+
         function exportData() {
             const codeOutput = `let siteData = ${JSON.stringify(siteData, null, 4)};`;
             navigator.clipboard.writeText(codeOutput);
-            alert('Copied successfully! Paste this over "let siteData = [...]" in your GitHub index.html to save your links permanently.');
+            alert('Copied! Paste this over "let siteData = [...]" in your GitHub index.html to publish your new links to everyone.');
         }
 
         renderCards();
