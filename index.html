@@ -3,50 +3,432 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Tutorials & Game Mods</title>
+    <title>THE THARUSHAN // TUTORIALS & MODS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --bg-dark: #0f1115;
+            --card-bg: rgba(20, 24, 33, 0.85);
+            --primary-red: #ff2a5f;
+            --accent-white: #ffffff;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
         body {
-            font-family: system-ui, sans-serif;
-            background-color: #121212;
-            color: #ffffff;
-            max-width: 600px;
-            margin: 40px auto;
-            padding: 20px;
+            font-family: 'Rajdhani', sans-serif;
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 50% 10%, rgba(255, 42, 95, 0.12) 0%, transparent 60%),
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 40px 40px, 40px 40px;
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Top Navigation Bar */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 6%;
+            border-bottom: 1px solid rgba(255, 42, 95, 0.25);
+            background: rgba(15, 17, 21, 0.9);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 1.4rem;
+            letter-spacing: 2px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-circle {
+            width: 36px;
+            height: 36px;
+            background: var(--primary-red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            color: #fff;
+            box-shadow: 0 0 12px rgba(255, 42, 95, 0.5);
+        }
+
+        .logo span {
+            color: var(--primary-red);
+        }
+
+        .status-badge {
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 6px 14px;
+            border: 1px solid var(--primary-red);
+            border-radius: 20px;
+            color: var(--primary-red);
+            background: rgba(255, 42, 95, 0.08);
+            box-shadow: 0 0 10px rgba(255, 42, 95, 0.2);
+            letter-spacing: 1px;
+        }
+
+        /* Hero Section */
+        .hero {
             text-align: center;
+            padding: 60px 20px 30px;
+            max-width: 900px;
+            margin: 0 auto;
         }
-        h2 {
-            border-bottom: 2px solid #333;
-            padding-bottom: 10px;
-            margin-top: 30px;
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #fff;
+            margin-bottom: 15px;
+            text-shadow: 0 0 20px rgba(255, 42, 95, 0.3);
         }
-        .link-btn {
-            display: block;
-            background-color: #2563eb;
-            color: white;
+
+        .hero h1 span {
+            color: var(--primary-red);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 0 auto 30px;
+            line-height: 1.5;
+        }
+
+        /* Filter & Search Controls */
+        .controls {
+            max-width: 1100px;
+            margin: 0 auto 40px;
+            padding: 0 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .filter-btns {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: var(--text-main);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            border-color: var(--primary-red);
+            background: rgba(255, 42, 95, 0.15);
+            color: #fff;
+            box-shadow: 0 0 15px rgba(255, 42, 95, 0.35);
+        }
+
+        .search-box {
+            padding: 10px 18px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 42, 95, 0.3);
+            background: rgba(20, 24, 33, 0.9);
+            color: #fff;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.05rem;
+            width: 280px;
+            outline: none;
+            transition: 0.25s;
+        }
+
+        .search-box:focus {
+            border-color: var(--primary-red);
+            box-shadow: 0 0 15px rgba(255, 42, 95, 0.3);
+        }
+
+        /* Content Grid */
+        .grid {
+            max-width: 1100px;
+            margin: 0 auto 80px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 24px;
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary-red);
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: var(--primary-red);
+            box-shadow: 0 10px 30px rgba(255, 42, 95, 0.2);
+        }
+
+        .card-tag {
+            display: inline-block;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+            width: fit-content;
+            letter-spacing: 1px;
+        }
+
+        .tag-mod {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .tag-yt {
+            background: rgba(255, 42, 95, 0.2);
+            color: #ff8fa3;
+            border: 1px solid var(--primary-red);
+        }
+
+        .card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+            color: #fff;
+            line-height: 1.3;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.5;
+            margin-bottom: 22px;
+        }
+
+        .card-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 16px;
+            border-radius: 6px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
             text-decoration: none;
-            padding: 15px;
-            margin: 12px 0;
-            border-radius: 8px;
-            font-weight: bold;
-            transition: background 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.25s ease;
         }
-        .link-btn:hover { background-color: #1d4ed8; }
-        .yt-btn { background-color: #dc2626; }
-        .yt-btn:hover { background-color: #b91c1c; }
+
+        .btn-yt {
+            background: var(--primary-red);
+            border: 1px solid var(--primary-red);
+            color: #fff;
+        }
+
+        .btn-yt:hover {
+            background: #e01b4c;
+            box-shadow: 0 0 20px rgba(255, 42, 95, 0.6);
+        }
+
+        .btn-mod {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+        }
+
+        .btn-mod:hover {
+            background: #fff;
+            color: #0f1115;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
     </style>
 </head>
 <body>
 
-    <h1>Your Creator Name</h1>
-    <p>Welcome! Check out my latest modding tutorials and downloads below.</p>
+    <header>
+        <div class="logo">
+            <div class="logo-circle">T</div>
+            THE THARUSHAN
+        </div>
+        <div class="status-badge">●ONLINE</div>
+    </header>
 
-    <h2>📺 YouTube Tutorials</h2>
-    <a href="https://youtube.com" class="link-btn yt-btn" target="_blank">Tutorial 1: Getting Started</a>
-    <a href="https://youtube.com" class="link-btn yt-btn" target="_blank">Tutorial 2: Advanced Scripting</a>
+    <section class="hero">
+        <h1>Welcome To <span>The Tharushan</span></h1>
+        <p>Your ultimate destination for Game mods,Gameplays & Tutorials, .</p>
+    </section>
 
-    <h2>🎮 My Game Mods</h2>
-    <a href="https://nexusmods.com" class="link-btn" target="_blank">Download: Custom Weapons Pack</a>
-    <a href="https://modrinth.com" class="link-btn" target="_blank">Download: Overhaul Mod v1.2</a>
+    <div class="controls">
+        <div class="filter-btns">
+            <button class="filter-btn active" onclick="filterItems('all', this)">All Uploads</button>
+            <button class="filter-btn" onclick="filterItems('mod', this)">Game Mods</button>
+            <button class="filter-btn" onclick="filterItems('tutorial', this)">Tutorials</button>
+        </div>
+        <input type="text" id="searchInput" class="search-box" placeholder="Search videos or mods..." onkeyup="searchItems()">
+    </div>
 
+    <main class="grid" id="contentGrid"></main>
+
+    <footer>
+        <p>© 2026 The Tharushan // All Rights Reserved</p>
+    </footer>
+
+    <script>
+        // =========================================================================
+        // 👇 PUT YOUR YOUTUBE VIDEO LINKS & MOD LINKS BELOW! 👇
+        // =========================================================================
+        const hubItems = [
+            {
+                title: "How to Download & Install GTA San Andreas on PC",
+                game: "GTA San Andreas",
+                type: "tutorial",
+                description: "Complete step-by-step guide on downloading and installing GTA San Andreas on PC safely.",
+                youtubeLink: "https://www.youtube.com/@TheTharushan", // Put your actual YouTube video link here
+                modLink: "" 
+            },
+            {
+                title: "GTA San Andreas Sinhala Mods Collection",
+                game: "GTA Mods",
+                type: "mod",
+                description: "Amazing custom mod packs for GTA San Andreas explained in Sinhala.",
+                youtubeLink: "https://www.youtube.com/@TheTharushan",
+                modLink: "https://www.mediafire.com" // Put your download link here
+            },
+            {
+                title: "How to Download & Install WinRAR & Extract Files",
+                game: "Utility Guide",
+                type: "tutorial",
+                description: "Learn how to setup WinRAR and extract RAR/ZIP archives easily without errors.",
+                youtubeLink: "https://www.youtube.com/@TheTharushan",
+                modLink: ""
+            }
+        ];
+        // =========================================================================
+
+        const grid = document.getElementById('contentGrid');
+        let currentFilter = 'all';
+
+        function renderCards() {
+            const searchTerm = document.getElementById('searchInput'].value.toLowerCase();
+            grid.innerHTML = '';
+
+            const filtered = hubItems.filter(item => {
+                const matchesFilter = currentFilter === 'all' || item.type === currentFilter;
+                const matchesSearch = item.title.toLowerCase().includes(searchTerm) || 
+                                      item.game.toLowerCase().includes(searchTerm) ||
+                                      item.description.toLowerCase().includes(searchTerm);
+                return matchesFilter && matchesSearch;
+            });
+
+            filtered.forEach(item => {
+                const tagClass = item.type === 'mod' ? 'tag-mod' : 'tag-yt';
+                const tagLabel = item.type === 'mod' ? `MOD // ${item.game}` : `TUTORIAL // ${item.game}`;
+
+                let buttonsHTML = '';
+                if (item.youtubeLink) {
+                    buttonsHTML += `<a href="${item.youtubeLink}" target="_blank" class="btn btn-yt">▶ Watch Video</a>`;
+                }
+                if (item.modLink) {
+                    buttonsHTML += `<a href="${item.modLink}" target="_blank" class="btn btn-mod">⬇ Download File</a>`;
+                }
+
+                const cardHTML = `
+                    <div class="card">
+                        <div>
+                            <span class="card-tag ${tagClass}">${tagLabel}</span>
+                            <h3>${item.title}</h3>
+                            <p>${item.description}</p>
+                        </div>
+                        <div class="card-actions">
+                            ${buttonsHTML}
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += cardHTML;
+            });
+        }
+
+        function filterItems(type, btnElement) {
+            currentFilter = type;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+            renderCards();
+        }
+
+        function searchItems() {
+            renderCards();
+        }
+
+        renderCards();
+    </script>
 </body>
 </html>
