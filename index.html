@@ -59,9 +59,9 @@ button,input,select,textarea{font:inherit}
 .card{overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(160deg,rgba(20,31,45,.98),rgba(13,20,30,.98));transition:var(--ease);display:flex;flex-direction:column;min-width:0}
 .card:hover{transform:translateY(-5px);border-color:rgba(85,230,193,.35);box-shadow:0 20px 45px rgba(0,0,0,.28)}
 .thumb-wrap{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#152c3c,#17213b 55%,#0d1824);overflow:hidden}
-.thumb{width:100%;height:100%;display:block;object-fit:cover;transition:transform .5s ease}
+.thumb{position:relative;z-index:1;width:100%;height:100%;display:block;object-fit:cover;transition:transform .5s ease}
 .card:hover .thumb{transform:scale(1.035)}
-.thumb-placeholder{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;background:radial-gradient(circle at 70% 20%,rgba(85,230,193,.16),transparent 35%),linear-gradient(135deg,#132638,#111a2b)}
+.thumb-placeholder{position:absolute;z-index:0;inset:0;display:grid;place-items:center;text-align:center;padding:20px;background:radial-gradient(circle at 70% 20%,rgba(85,230,193,.16),transparent 35%),linear-gradient(135deg,#132638,#111a2b)}
 .thumb-placeholder strong{font:700 25px 'Space Grotesk';letter-spacing:2px;color:rgba(231,245,255,.8)}
 .thumb-placeholder small{display:block;margin-top:6px;color:#9fb4c9;font-size:10px;letter-spacing:2px}
 .card-content{padding:19px;display:flex;flex-direction:column;flex:1}
