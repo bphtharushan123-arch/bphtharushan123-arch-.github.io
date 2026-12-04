@@ -96,6 +96,22 @@ footer a{color:var(--accent);text-decoration:none}
 .field textarea{resize:vertical}
 .drawer .btn{width:100%;margin-top:8px}
 .admin-note{font-size:11px;line-height:1.6;color:var(--muted);margin:13px 0}
+/* In-site gameplay player */
+.player-overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(2,6,14,.86);backdrop-filter:blur(9px);opacity:0;visibility:hidden;pointer-events:none;transition:.25s ease}
+.player-overlay.open{opacity:1;visibility:visible;pointer-events:auto}
+.player-modal{width:min(920px,100%);overflow:hidden;border:1px solid rgba(85,150,255,.35);border-radius:18px;background:#091426;box-shadow:0 30px 100px rgba(0,0,0,.65)}
+.player-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;background:linear-gradient(90deg,#102c50,#17223c);color:#fff}
+.player-topbar>div:first-child,.player-actions{display:flex;align-items:center;gap:10px;min-width:0}
+.player-topbar strong{font:700 13px 'Space Grotesk';overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.player-live-dot{width:8px;height:8px;flex:none;border-radius:50%;background:#ff5269;box-shadow:0 0 12px #ff5269}
+.sound-btn,.player-close{border:1px solid rgba(255,255,255,.2);border-radius:9px;background:rgba(255,255,255,.09);color:#fff;padding:8px 11px;font-weight:700;font-size:12px;cursor:pointer}
+.sound-btn:hover,.player-close:hover{background:rgba(255,255,255,.18)}
+.player-close{font-size:20px;line-height:16px;padding:7px 11px}
+.player-frame{aspect-ratio:16/9;background:#000}
+.player-frame iframe{display:block;width:100%;height:100%;border:0}
+.player-hint{padding:10px 15px;color:#aebdd2;font-size:11px}
+.gameplay-play{background:linear-gradient(135deg,#d93652,#a91e3b)!important;border-color:#ed5269!important;color:#fff!important}
+@media(max-width:700px){.player-overlay{padding:10px}.player-topbar{padding:10px}.player-topbar strong{font-size:11px}.sound-btn{padding:8px}.player-hint{font-size:10px}}
 @media(max-width:700px){
  .site-header{padding:17px 16px}.container{padding:0 16px 50px}
  .brand-name{font-size:14px}.brand-mark{width:38px;height:38px}
@@ -181,6 +197,7 @@ footer a{color:#78bdff}
     <div class="pills" id="categoryPills">
       <button class="pill active" data-category="all" onclick="filterCategory('all',this)">Everything</button>
       <button class="pill" data-category="tutorial" onclick="filterCategory('tutorial',this)">Tutorials</button>
+      <button class="pill" data-category="gameplay" onclick="filterCategory('gameplay',this)">Gameplay</button>
       <button class="pill" data-category="mod" onclick="filterCategory('mod',this)">Game Mods</button>
       <button class="pill" data-category="software" onclick="filterCategory('software',this)">Software</button>
     </div>
@@ -198,7 +215,7 @@ footer a{color:#78bdff}
 <aside class="drawer" id="linkDrawer" aria-label="Content manager">
   <div class="drawer-head"><h3>Manage content</h3><button class="close" onclick="toggleDrawer()" aria-label="Close">×</button></div>
   <div class="field"><label for="newTitle">Title</label><input id="newTitle" placeholder="e.g. GTA Vice City tutorial"></div>
-  <div class="field"><label for="newCategory">Category</label><select id="newCategory"><option value="tutorial">Tutorial</option><option value="mod">Game Mod</option><option value="software">Software</option></select></div>
+  <div class="field"><label for="newCategory">Category</label><select id="newCategory"><option value="tutorial">Tutorial</option><option value="gameplay">Gameplay Video</option><option value="mod">Game Mod</option><option value="software">Software</option></select></div>
   <div class="field"><label for="newYt">YouTube video URL</label><input id="newYt" type="url" placeholder="https://youtu.be/VIDEO_ID"></div>
   <div class="field"><label for="newThumb">Custom thumbnail URL (optional)</label><input id="newThumb" type="url" placeholder="https://example.com/thumbnail.jpg"></div>
   <div class="field"><label for="newMod">Download / resource URL</label><input id="newMod" type="url" placeholder="Official or authorized download link"></div>
@@ -209,8 +226,22 @@ footer a{color:#78bdff}
   <p class="admin-note">Preview changes are saved only in this browser. To publish them for everyone, copy the exported data into the site code and commit it to GitHub. This front-end admin mode is not password-protected.</p>
 </aside>
 
+<div class="player-overlay" id="playerOverlay" onclick="closeGameplay(event)" aria-hidden="true">
+  <section class="player-modal" role="dialog" aria-modal="true" aria-label="Gameplay video player" onclick="event.stopPropagation()">
+    <div class="player-topbar">
+      <div><span class="player-live-dot"></span><strong id="playerTitle">THE TARUSHAN GAMEPLAY</strong></div>
+      <div class="player-actions">
+        <button class="sound-btn" id="soundToggle" onclick="togglePlayerSound()" type="button">🔇 Unmute</button>
+        <button class="player-close" onclick="closeGameplay()" type="button" aria-label="Close video">×</button>
+      </div>
+    </div>
+    <div class="player-frame" id="playerFrame"></div>
+    <p class="player-hint">Video starts muted. Use the sound button whenever you want audio.</p>
+  </section>
+</div>
+
 <footer>
-  <p>© 2026 THE THARUSHAN · Built for the community</p>
+  <p>© 2026 THE TARUSHAN · Built for the community</p>
   <p>Download links should point to official or authorized sources. Always check files before installing.</p>
   <p><a href="https://www.youtube.com/@TheTharushan" target="_blank" rel="noopener">YouTube Channel</a></p>
 </footer>
@@ -281,6 +312,47 @@ function makeButton(label,url,classes){
   if(!clean) return null;
   const a=document.createElement("a");a.className=`btn ${classes}`;a.href=clean;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;return a;
 }
+function openGameplay(item){
+  const videoId=getYouTubeId(item.youtubeLink);
+  if(!videoId){alert("Add a direct YouTube video URL for this gameplay entry.");return;}
+  const overlay=document.getElementById("playerOverlay");
+  const frame=document.getElementById("playerFrame");
+  const title=document.getElementById("playerTitle");
+  const sound=document.getElementById("soundToggle");
+  title.textContent=item.title||"THE TARUSHAN GAMEPLAY";
+  sound.textContent="🔇 Unmute";
+  sound.dataset.muted="true";
+  frame.replaceChildren();
+  const iframe=document.createElement("iframe");
+  iframe.id="gameplayIframe";
+  iframe.title=item.title||"Gameplay video";
+  iframe.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+  iframe.allowFullscreen=true;
+  iframe.referrerPolicy="strict-origin-when-cross-origin";
+  iframe.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&mute=1&enablejsapi=1&playsinline=1&rel=0`;
+  frame.append(iframe);
+  overlay.classList.add("open");
+  overlay.setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";
+}
+function togglePlayerSound(){
+  const iframe=document.getElementById("gameplayIframe");
+  const button=document.getElementById("soundToggle");
+  if(!iframe)return;
+  const currentlyMuted=button.dataset.muted!=="false";
+  const command=currentlyMuted?"unMute":"mute";
+  iframe.contentWindow.postMessage(JSON.stringify({event:"command",func:command,args:[]}),"*");
+  button.dataset.muted=currentlyMuted?"false":"true";
+  button.textContent=currentlyMuted?"🔊 Mute":"🔇 Unmute";
+}
+function closeGameplay(event){
+  if(event && event.target!==document.getElementById("playerOverlay"))return;
+  const overlay=document.getElementById("playerOverlay");
+  overlay.classList.remove("open");
+  overlay.setAttribute("aria-hidden","true");
+  document.getElementById("playerFrame").replaceChildren();
+  document.body.style.overflow="";
+}
 function renderCards(){
   const query=document.getElementById("searchInput").value.trim().toLowerCase();
   const grid=document.getElementById("cardsGrid");grid.replaceChildren();
@@ -338,7 +410,14 @@ function renderCards(){
     const title=document.createElement("h3");title.textContent=item.title||"Untitled";
     const desc=document.createElement("p");desc.textContent=item.description||"";
     const buttons=document.createElement("div");buttons.className="card-buttons";
-    const yt=makeButton("▶ Watch video",item.youtubeLink,"btn-youtube");
+    let yt=null;
+    if(item.category==="gameplay" && getYouTubeId(item.youtubeLink)){
+      yt=document.createElement("button");
+      yt.type="button";yt.className="btn gameplay-play";yt.textContent="▶ Play here";
+      yt.onclick=()=>openGameplay(item);
+    }else{
+      yt=makeButton("▶ Watch video",item.youtubeLink,"btn-youtube");
+    }
     const download=makeButton("↓ Download",item.modLink,"btn-download");
     if(yt)buttons.append(yt);if(download)buttons.append(download);
     content.append(top,title,desc,buttons);card.append(wrap,content);grid.append(card);
@@ -360,14 +439,14 @@ function enableAdminMode(){
 if(new URLSearchParams(location.search).get("admin")==="true") enableAdminMode();
 document.addEventListener("keydown",e=>{
   if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==="a"){e.preventDefault();enableAdminMode();toggleDrawer();}
-  if(e.key==="Escape"){document.getElementById("linkDrawer").classList.remove("open");document.getElementById("drawerOverlay").classList.remove("open");}
+  if(e.key==="Escape"){document.getElementById("linkDrawer").classList.remove("open");document.getElementById("drawerOverlay").classList.remove("open");closeGameplay();}
 });
 function savePreview(){try{localStorage.setItem("tharushan_pro_hub",JSON.stringify(siteData));}catch(e){}}
 function addNewItem(){
   const title=document.getElementById("newTitle").value.trim();
   if(!title){alert("Please enter a title.");return;}
   const category=document.getElementById("newCategory").value;
-  const tags={tutorial:"Tutorial",mod:"Game Mod",software:"Software & Tools"};
+  const tags={tutorial:"Tutorial",gameplay:"Gameplay",mod:"Game Mod",software:"Software & Tools"};
   siteData.unshift({
     id:`item-${Date.now()}`,title,category,tag:tags[category]||"Content",
     youtubeLink:document.getElementById("newYt").value.trim(),
