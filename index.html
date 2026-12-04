@@ -1,754 +1,331 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>THE THARUSHAN // CREATOR HUB</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-deep: #09090b;
-            --bg-surface: #121216;
-            --bg-card: rgba(22, 22, 29, 0.7);
-            --border-subtle: rgba(255, 255, 255, 0.08);
-            --accent-red: #ff2a4d;
-            --accent-glow: rgba(255, 42, 77, 0.25);
-            --text-main: #f4f4f5;
-            --text-muted: #9e9ea6;
-            --radius-round: 24px;
-            --transition-smooth: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--bg-deep);
-            color: var(--text-main);
-            min-height: 100vh;
-            overflow-x: hidden;
-            background-image: 
-                radial-gradient(circle at 50% -20%, rgba(255, 42, 77, 0.18) 0%, transparent 60%),
-                radial-gradient(circle at 90% 90%, rgba(255, 255, 255, 0.03) 0%, transparent 40%);
-            background-attachment: fixed;
-        }
-
-        /* Top Navigation Bar */
-        header {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 24px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-            color: var(--text-main);
-        }
-
-        .brand-logo {
-            width: 44px;
-            height: 44px;
-            background: var(--accent-red);
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 800;
-            font-size: 1.25rem;
-            color: #fff;
-            box-shadow: 0 8px 20px var(--accent-glow);
-        }
-
-        .brand-text {
-            font-weight: 800;
-            font-size: 1.15rem;
-            letter-spacing: -0.5px;
-        }
-
-        .brand-text span {
-            color: var(--accent-red);
-        }
-
-        .header-actions {
-            display: flex;
-            gap: 12px;
-            align-items: center;
-        }
-
-        .nav-btn {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            color: var(--text-main);
-            padding: 10px 18px;
-            border-radius: 14px;
-            font-weight: 600;
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: var(--transition-smooth);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .nav-btn:hover {
-            border-color: var(--accent-red);
-            background: rgba(255, 42, 77, 0.08);
-            transform: translateY(-2px);
-        }
-
-        .nav-btn.primary {
-            background: var(--accent-red);
-            border-color: var(--accent-red);
-            color: #fff;
-            box-shadow: 0 4px 15px var(--accent-glow);
-        }
-
-        .nav-btn.primary:hover {
-            background: #e01b3d;
-            box-shadow: 0 6px 20px rgba(255, 42, 77, 0.4);
-        }
-
-        /* Hidden by default for regular visitors */
-        .admin-only {
-            display: none !important;
-        }
-
-        body.admin-unlocked .admin-only {
-            display: flex !important;
-        }
-
-        /* Main Container */
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px 80px;
-        }
-
-        /* Hero Section */
-        .hero {
-            text-align: center;
-            padding: 50px 20px 40px;
-            max-width: 750px;
-            margin: 0 auto;
-        }
-
-        .hero h1 {
-            font-size: clamp(2.2rem, 5vw, 3.5rem);
-            font-weight: 800;
-            letter-spacing: -1px;
-            line-height: 1.15;
-            margin-bottom: 16px;
-        }
-
-        .hero h1 span {
-            color: var(--accent-red);
-        }
-
-        .hero p {
-            color: var(--text-muted);
-            font-size: 1.1rem;
-            line-height: 1.6;
-            margin-bottom: 30px;
-        }
-
-        /* Search & Filter Bar */
-        .controls-wrapper {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            padding: 14px 20px;
-            border-radius: 20px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 16px;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 40px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-        }
-
-        .category-pills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .pill {
-            background: transparent;
-            border: 1px solid transparent;
-            color: var(--text-muted);
-            padding: 8px 16px;
-            border-radius: 12px;
-            font-weight: 600;
-            font-size: 0.85rem;
-            cursor: pointer;
-            transition: var(--transition-smooth);
-        }
-
-        .pill:hover {
-            color: var(--text-main);
-            background: rgba(255, 255, 255, 0.04);
-        }
-
-        .pill.active {
-            background: var(--text-main);
-            color: var(--bg-deep);
-            box-shadow: 0 4px 12px rgba(255, 255, 255, 0.15);
-        }
-
-        .search-box {
-            position: relative;
-            flex: 1;
-            min-width: 240px;
-        }
-
-        .search-box input {
-            width: 100%;
-            background: var(--bg-deep);
-            border: 1px solid var(--border-subtle);
-            padding: 10px 16px 10px 40px;
-            border-radius: 12px;
-            color: var(--text-main);
-            font-family: inherit;
-            font-size: 0.95rem;
-            outline: none;
-            transition: var(--transition-smooth);
-        }
-
-        .search-box input:focus {
-            border-color: var(--accent-red);
-            box-shadow: 0 0 12px var(--accent-glow);
-        }
-
-        .search-icon {
-            position: absolute;
-            left: 14px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-
-        /* Floating Cards Grid */
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-            gap: 24px;
-        }
-
-        .card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            backdrop-filter: blur(16px);
-            border-radius: var(--radius-round);
-            padding: 28px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: var(--transition-smooth);
-            position: relative;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-        }
-
-        .card:hover {
-            transform: translateY(-6px);
-            border-color: rgba(255, 42, 77, 0.4);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 25px rgba(255, 42, 77, 0.12);
-        }
-
-        .card-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 16px;
-        }
-
-        .card-tag {
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            padding: 4px 10px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--border-subtle);
-            border-radius: 8px;
-            color: var(--text-muted);
-        }
-
-        .card-tag.highlight {
-            background: rgba(255, 42, 77, 0.1);
-            border-color: rgba(255, 42, 77, 0.3);
-            color: var(--accent-red);
-        }
-
-        .delete-card-btn {
-            background: rgba(255, 42, 77, 0.15);
-            border: 1px solid rgba(255, 42, 77, 0.3);
-            color: var(--accent-red);
-            width: 28px;
-            height: 28px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 0.8rem;
-            align-items: center;
-            justify-content: center;
-            transition: 0.2s;
-        }
-
-        .delete-card-btn:hover {
-            background: var(--accent-red);
-            color: #fff;
-        }
-
-        .card h3 {
-            font-size: 1.25rem;
-            font-weight: 700;
-            margin-bottom: 10px;
-            letter-spacing: -0.3px;
-            line-height: 1.35;
-        }
-
-        .card p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            line-height: 1.6;
-            margin-bottom: 24px;
-        }
-
-        .card-buttons {
-            display: flex;
-            gap: 10px;
-        }
-
-        .btn {
-            flex: 1;
-            padding: 12px 16px;
-            border-radius: 14px;
-            font-family: inherit;
-            font-weight: 700;
-            font-size: 0.85rem;
-            text-decoration: none;
-            text-align: center;
-            transition: var(--transition-smooth);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
-
-        .btn-youtube {
-            background: var(--accent-red);
-            color: #fff;
-            box-shadow: 0 4px 12px var(--accent-glow);
-        }
-
-        .btn-youtube:hover {
-            background: #e01b3d;
-            transform: translateY(-2px);
-        }
-
-        .btn-download {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid var(--border-subtle);
-            color: var(--text-main);
-        }
-
-        .btn-download:hover {
-            background: #fff;
-            color: var(--bg-deep);
-            border-color: #fff;
-            transform: translateY(-2px);
-        }
-
-        /* Slide-out Drawer for "Add Link" */
-        .drawer-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(6px);
-            opacity: 0;
-            pointer-events: none;
-            transition: var(--transition-smooth);
-            z-index: 500;
-        }
-
-        .drawer-overlay.open {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .drawer {
-            position: fixed;
-            top: 0;
-            right: -420px;
-            width: 400px;
-            max-width: 90vw;
-            height: 100vh;
-            background: var(--bg-surface);
-            border-left: 1px solid var(--border-subtle);
-            padding: 30px;
-            z-index: 600;
-            transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            overflow-y: auto;
-            box-shadow: -20px 0 50px rgba(0, 0, 0, 0.8);
-        }
-
-        .drawer.open {
-            right: 0;
-        }
-
-        .drawer-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 24px;
-            padding-bottom: 16px;
-            border-bottom: 1px solid var(--border-subtle);
-        }
-
-        .drawer-header h3 {
-            font-size: 1.15rem;
-            font-weight: 700;
-        }
-
-        .close-drawer {
-            background: rgba(255, 255, 255, 0.06);
-            border: none;
-            color: var(--text-main);
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: var(--transition-smooth);
-        }
-
-        .close-drawer:hover {
-            background: var(--accent-red);
-        }
-
-        .form-group {
-            margin-bottom: 18px;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 0.8rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: var(--text-muted);
-            margin-bottom: 8px;
-        }
-
-        .form-group input, .form-group select, .form-group textarea {
-            width: 100%;
-            background: var(--bg-deep);
-            border: 1px solid var(--border-subtle);
-            padding: 12px 16px;
-            border-radius: 12px;
-            color: var(--text-main);
-            font-family: inherit;
-            font-size: 0.95rem;
-            outline: none;
-            transition: var(--transition-smooth);
-        }
-
-        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-            border-color: var(--accent-red);
-            box-shadow: 0 0 10px var(--accent-glow);
-        }
-
-        footer {
-            text-align: center;
-            padding: 40px 20px;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            border-top: 1px solid var(--border-subtle);
-            max-width: 1200px;
-            margin: 40px auto 0;
-        }
-
-        @media (max-width: 640px) {
-            .controls-wrapper { flex-direction: column; align-items: stretch; }
-            .search-box { width: 100%; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b12">
+<title>THE TARUSHAN // DOWNLOAD HUB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080b12;--surface:#101722;--surface2:#141e2b;--card:#111a26;
+  --line:rgba(164,190,218,.13);--text:#f3f7fc;--muted:#94a3b8;
+  --accent:#55e6c1;--accent2:#62a8ff;--danger:#ff637d;
+  --radius:20px;--ease:.25s ease;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;
+ background:radial-gradient(ellipse at 50% -15%,rgba(49,117,143,.22),transparent 48%),radial-gradient(circle at 100% 55%,rgba(69,105,180,.08),transparent 35%),var(--bg)}
+a{color:inherit}
+button,input,select,textarea{font:inherit}
+.site-header{max-width:1240px;margin:auto;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-mark{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#061018;font:700 22px 'Space Grotesk';box-shadow:0 8px 28px rgba(85,230,193,.18)}
+.brand-name{font:700 17px 'Space Grotesk';letter-spacing:.5px}.brand-name span{color:var(--accent)}
+.header-actions{display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--text);background:var(--surface2);font-weight:700;font-size:13px;cursor:pointer;transition:var(--ease)}
+.btn:hover{transform:translateY(-2px);border-color:rgba(85,230,193,.5)}
+.btn-primary{background:var(--accent);color:#061018;border-color:var(--accent)}
+.btn-primary:hover{background:#7bf0d2;box-shadow:0 8px 24px rgba(85,230,193,.18)}
+.admin-only{display:none!important}body.admin-unlocked .admin-only{display:inline-flex!important}
+.container{max-width:1240px;margin:auto;padding:0 24px 70px}
+.hero{position:relative;overflow:hidden;text-align:center;padding:75px 20px 58px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(135deg,rgba(20,33,48,.88),rgba(11,18,29,.7));box-shadow:0 25px 80px rgba(0,0,0,.2)}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none}
+.hero:before{width:260px;height:260px;background:rgba(85,230,193,.09);top:-180px;left:8%}
+.hero:after{width:320px;height:320px;background:rgba(98,168,255,.09);bottom:-250px;right:8%}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(85,230,193,.25);background:rgba(85,230,193,.07);color:var(--accent);padding:7px 12px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:22px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.hero h1{position:relative;font:700 clamp(34px,6vw,66px)/1.06 'Space Grotesk';letter-spacing:-2.5px;margin-bottom:18px}
+.hero h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{position:relative;color:var(--muted);max-width:650px;margin:auto;font-size:15px;line-height:1.8}
+.hero-note{position:relative;margin-top:27px;color:#c7d5e5;font-size:12px}
+.controls{margin:30px 0 25px;padding:13px;border:1px solid var(--line);border-radius:18px;background:rgba(16,23,34,.86);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.pills{display:flex;gap:7px;flex-wrap:wrap}
+.pill{border:1px solid transparent;background:transparent;color:var(--muted);padding:9px 13px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;transition:var(--ease)}
+.pill:hover{color:var(--text);background:rgba(255,255,255,.04)}
+.pill.active{color:#061018;background:var(--accent)}
+.search{position:relative;flex:1;min-width:220px;max-width:330px}
+.search input{width:100%;padding:12px 14px 12px 40px;background:#090f18;border:1px solid var(--line);border-radius:11px;color:var(--text);outline:none}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(85,230,193,.08)}
+.search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.section-heading{display:flex;justify-content:space-between;align-items:end;margin:32px 2px 16px;gap:12px}
+.section-heading h2{font:700 20px 'Space Grotesk'}
+.section-heading p{font-size:12px;color:var(--muted);margin-top:5px}
+.count{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:20px}
+.card{overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(160deg,rgba(20,31,45,.98),rgba(13,20,30,.98));transition:var(--ease);display:flex;flex-direction:column;min-width:0}
+.card:hover{transform:translateY(-5px);border-color:rgba(85,230,193,.35);box-shadow:0 20px 45px rgba(0,0,0,.28)}
+.thumb-wrap{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#152c3c,#17213b 55%,#0d1824);overflow:hidden}
+.thumb{width:100%;height:100%;display:block;object-fit:cover;transition:transform .5s ease}
+.card:hover .thumb{transform:scale(1.035)}
+.thumb-placeholder{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;background:radial-gradient(circle at 70% 20%,rgba(85,230,193,.16),transparent 35%),linear-gradient(135deg,#132638,#111a2b)}
+.thumb-placeholder strong{font:700 25px 'Space Grotesk';letter-spacing:2px;color:rgba(231,245,255,.8)}
+.thumb-placeholder small{display:block;margin-top:6px;color:#9fb4c9;font-size:10px;letter-spacing:2px}
+.card-content{padding:19px;display:flex;flex-direction:column;flex:1}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+.tag{font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--accent);background:rgba(85,230,193,.08);border:1px solid rgba(85,230,193,.17);padding:6px 9px;border-radius:7px}
+.tag.mod{color:#8dbaff;background:rgba(98,168,255,.08);border-color:rgba(98,168,255,.18)}
+.tag.software{color:#c6a4ff;background:rgba(181,139,255,.08);border-color:rgba(181,139,255,.18)}
+.card h3{font:700 17px/1.4 'Space Grotesk';margin-bottom:9px}
+.card p{font-size:13px;line-height:1.7;color:var(--muted);white-space:pre-line;flex:1;margin-bottom:18px}
+.card-buttons{display:flex;gap:9px}
+.card-buttons .btn{flex:1;padding:11px 10px;font-size:12px}
+.btn-youtube{background:#ff355d;border-color:#ff355d;color:white}
+.btn-youtube:hover{background:#ff5274;border-color:#ff5274}
+.btn-download{background:rgba(255,255,255,.045)}
+.delete-card-btn{display:none;border:1px solid rgba(255,99,125,.25);background:rgba(255,99,125,.1);color:var(--danger);border-radius:8px;padding:5px 8px;cursor:pointer}
+body.admin-unlocked .delete-card-btn{display:inline-flex}
+.empty{grid-column:1/-1;padding:45px 20px;text-align:center;border:1px dashed var(--line);border-radius:18px;color:var(--muted)}
+.empty strong{display:block;color:var(--text);margin-bottom:7px}
+footer{max-width:1240px;margin:20px auto 0;padding:30px 24px 42px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:12px;line-height:1.8}
+footer a{color:var(--accent);text-decoration:none}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(5px);opacity:0;pointer-events:none;transition:var(--ease);z-index:20}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;z-index:21;right:-440px;top:0;height:100dvh;width:min(420px,92vw);overflow:auto;background:#101925;border-left:1px solid var(--line);padding:25px;transition:right .3s ease;box-shadow:-20px 0 60px rgba(0,0,0,.4)}
+.drawer.open{right:0}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.drawer-head h3{font:700 18px 'Space Grotesk'}
+.close{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:var(--surface2);color:var(--text);cursor:pointer}
+.field{margin-bottom:16px}
+.field label{display:block;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;padding:12px;background:#080f18;border:1px solid var(--line);border-radius:10px;color:var(--text);outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}
+.field textarea{resize:vertical}
+.drawer .btn{width:100%;margin-top:8px}
+.admin-note{font-size:11px;line-height:1.6;color:var(--muted);margin:13px 0}
+@media(max-width:700px){
+ .site-header{padding:17px 16px}.container{padding:0 16px 50px}
+ .brand-name{font-size:14px}.brand-mark{width:38px;height:38px}
+ .header-actions .nav-btn{padding:9px 10px;font-size:11px}
+ .hero{padding:57px 17px 43px;border-radius:22px}.hero h1{letter-spacing:-1.5px}
+ .controls{align-items:stretch}.pills{display:grid;grid-template-columns:repeat(2,1fr)}
+ .pill{padding:10px 7px}.search{max-width:none}
+ .grid{grid-template-columns:1fr;gap:15px}
+}
+</style>
 </head>
 <body>
+<header class="site-header">
+  <a class="brand" href="#">
+    <div class="brand-mark">T</div>
+    <div class="brand-name">THE <span>THARUSHAN</span></div>
+  </a>
+  <div class="header-actions">
+    <a class="btn btn-primary nav-btn" href="https://www.youtube.com/@TheTharushan" target="_blank" rel="noopener">▶ &nbsp; Subscribe</a>
+    <button class="btn admin-only" onclick="toggleDrawer()">＋ Add content</button>
+  </div>
+</header>
 
-    <!-- Header -->
-    <header>
-        <a href="#" class="brand">
-            <div class="brand-logo">Ⓣ</div>
-            <div class="brand-text">THE <span>THARUSHAN</span></div>
-        </a>
-        <div class="header-actions">
-            <a href="https://www.youtube.com/@TheTharushan" target="_blank" class="nav-btn primary">▶ Subscribe on YouTube</a>
-            <!-- Hidden until Admin Mode is unlocked -->
-            <button class="nav-btn admin-only" onclick="toggleDrawer()">+ Add Link</button>
-        </div>
-    </header>
+<div class="container">
+  <section class="hero">
+    <div class="eyebrow"><span class="live-dot"></span> THE CREATOR DOWNLOAD HUB</div>
+    <h1>Games, Guides &<br><span>Useful Downloads.</span></h1>
+    <p>Your hub for Sinhala PC tutorials, game mods, software guides and useful tools. Find a video, follow the steps and get what you need.</p>
+    <div class="hero-note">MADE FOR THE TARUSHAN COMMUNITY &nbsp;·&nbsp; සිංහලෙන් සහ English</div>
+  </section>
 
-    <!-- Main Container -->
-    <div class="container">
-        <!-- Hero Section -->
-        <section class="hero">
-            <h1>Tutorials, Mods & <span>Tech Hub</span></h1>
-            <p>Your ultimate destination for game mods, software installations, PC optimization guides, and video tutorials.</p>
-        </section>
-
-        <!-- Controls (Filter pills & Search) -->
-        <div class="controls-wrapper">
-            <div class="category-pills" id="categoryPills">
-                <button class="pill active" onclick="filterCategory('all', this)">All Content</button>
-                <button class="pill" onclick="filterCategory('tutorial', this)">Tutorials</button>
-                <button class="pill" onclick="filterCategory('mod', this)">Game Mods</button>
-                <button class="pill" onclick="filterCategory('software', this)">Software & Tools</button>
-            </div>
-            <div class="search-box">
-                <span class="search-icon">🔍</span>
-                <input type="text" id="searchInput" placeholder="Search tutorials or mods..." onkeyup="renderCards()">
-            </div>
-        </div>
-
-        <!-- Cards Grid -->
-        <main class="grid" id="cardsGrid"></main>
+  <section class="controls" aria-label="Search and categories">
+    <div class="pills" id="categoryPills">
+      <button class="pill active" data-category="all" onclick="filterCategory('all',this)">Everything</button>
+      <button class="pill" data-category="tutorial" onclick="filterCategory('tutorial',this)">Tutorials</button>
+      <button class="pill" data-category="mod" onclick="filterCategory('mod',this)">Game Mods</button>
+      <button class="pill" data-category="software" onclick="filterCategory('software',this)">Software</button>
     </div>
+    <div class="search"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="Search games, tutorials, software…" oninput="renderCards()"></div>
+  </section>
 
-    <!-- Slide-out Drawer for Adding Links (Admin Only) -->
-    <div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer()"></div>
-    <div class="drawer" id="linkDrawer">
-        <div class="drawer-header">
-            <h3>Admin // Manage Links</h3>
-            <button class="close-drawer" onclick="toggleDrawer()">✕</button>
-        </div>
-        <div class="form-group">
-            <label>Title</label>
-            <input type="text" id="newTitle" placeholder="e.g. GTA San Andreas Mod Pack">
-        </div>
-        <div class="form-group">
-            <label>Category / Topic</label>
-            <select id="newCategory">
-                <option value="tutorial">Tutorial</option>
-                <option value="mod">Game Mod</option>
-                <option value="software">Software & Tools</option>
-            </select>
-        </div>
-        <div class="form-group">
-            <label>YouTube Video Link</label>
-            <input type="url" id="newYt" placeholder="https://youtube.com/watch?v=...">
-        </div>
-        <div class="form-group">
-            <label>Download Link (Optional)</label>
-            <input type="url" id="newMod" placeholder="https://mediafire.com/...">
-        </div>
-        <div class="form-group">
-            <label>Short Description</label>
-            <textarea id="newDesc" rows="3" placeholder="Brief summary of the video or mod..."></textarea>
-        </div>
-        <button class="nav-btn primary" style="width: 100%; justify-content: center; margin-bottom: 12px;" onclick="addNewItem()">+ Add Card to Preview</button>
-        <button class="nav-btn" style="width: 100%; justify-content: center; margin-bottom: 12px;" onclick="exportData()">📋 Copy Code for GitHub</button>
-        <button class="nav-btn" style="width: 100%; justify-content: center; color: #9e9ea6;" onclick="resetPreview()">↺ Reset Preview to Live Site</button>
-    </div>
+  <div class="section-heading">
+    <div><h2>Explore the library</h2><p>Video tutorials and helpful resources, all in one place.</p></div>
+    <span class="count" id="resultCount"></span>
+  </div>
+  <main class="grid" id="cardsGrid"></main>
+</div>
 
-    <footer>
-        <p>© 2026 The Tharushan // All Rights Reserved</p>
-    </footer>
+<div class="overlay" id="drawerOverlay" onclick="toggleDrawer()"></div>
+<aside class="drawer" id="linkDrawer" aria-label="Content manager">
+  <div class="drawer-head"><h3>Manage content</h3><button class="close" onclick="toggleDrawer()" aria-label="Close">×</button></div>
+  <div class="field"><label for="newTitle">Title</label><input id="newTitle" placeholder="e.g. GTA Vice City tutorial"></div>
+  <div class="field"><label for="newCategory">Category</label><select id="newCategory"><option value="tutorial">Tutorial</option><option value="mod">Game Mod</option><option value="software">Software</option></select></div>
+  <div class="field"><label for="newYt">YouTube video URL</label><input id="newYt" type="url" placeholder="https://youtu.be/VIDEO_ID"></div>
+  <div class="field"><label for="newThumb">Custom thumbnail URL (optional)</label><input id="newThumb" type="url" placeholder="https://example.com/thumbnail.jpg"></div>
+  <div class="field"><label for="newMod">Download / resource URL</label><input id="newMod" type="url" placeholder="Official or authorized download link"></div>
+  <div class="field"><label for="newDesc">Description</label><textarea id="newDesc" rows="4" placeholder="Write a short description…"></textarea></div>
+  <button class="btn btn-primary" onclick="addNewItem()">＋ Add to preview</button>
+  <button class="btn" onclick="exportData()">Copy updated data for GitHub</button>
+  <button class="btn" onclick="resetPreview()">Reset preview</button>
+  <p class="admin-note">Preview changes are saved only in this browser. To publish them for everyone, copy the exported data into the site code and commit it to GitHub. This front-end admin mode is not password-protected.</p>
+</aside>
 
-    <script>
-        // =========================================================================
-        // 👇 EDIT YOUR PERMANENT YOUTUBE & MOD LINKS HERE FOR GITHUB 👇
-        // =========================================================================
-        let siteData = [
-            {
-                title: "How to Download & Install GTA San Andreas on PC",
-                category: "tutorial",
-                tag: "Tutorial / GTA San Andreas",
-                description: "ගේම් එක ගන්න Whatsapp channel එකට ජොයින් වෙන්න,එකේ දාලා තියෙනව මම වීඩියෝ එකක් ඒක බලන්න.",
-                youtubeLink: "https://youtu.be/HWUsv3SFUss",
-                modLink: "https://whatsapp.com/channel/0029VbDuAFO5q08hilINab47"
-            },
-            {
-                title: "GTA San Andreas එකට Mods ගන්න පුළුවන් සුපිරි Websites 4ක්! 🔥",
-                category: "mod",
-                tag: "Mod Pack",
-                description: "Amazing custom vehicle and graphics mods explained clearly in Sinhala.",
-                youtubeLink: "https://youtu.be/XmrqyjYc_jM",
-                modLink: ""
-            },
-            {
-                title: "How to Download & Install WinRAR",
-                category: "software",
-                tag: "Utility Guide",
-                description: "Learn how to setup WinRAR and extract RAR/ZIP mod archives without errors.",
-                youtubeLink: "https://youtu.be/TkSvt_Rkd5w",
-                modLink: ""
-            },
-            {
-                title: "How to Download & Install GTA Vice City on PC",
-                category: "tutorial",
-                tag: "Tutorial / GTA Vice City",
-                description: "GTA Vice City Download කරගන්න පල්ලෙහා තියෙන Download button එක click කරන්න.Download කරනවිදිහ දන්නෙ නැත්නන් Youtube Video එක ඉවර වෙනකන් බලන්න.",
-                youtubeLink: "https://www.youtube.com/@TheTharushan",
-                modLink: ""
-            },
-            {
-                title: "How to Download & Install GTA San Andreas Cheat Menu (HACK) ",
-                category: "mod",
-                tag: "Tutorial / GTA San Andreas / Hack",
-                description: "Hack එක Download කරගන්න පල්ලෙහා තියෙන Download button එක click කරන්න.Download කරනවිදිහ දන්නෙ නැත්නන් Youtube Video එක ඉවර වෙනකන් බලන්න.",
-                youtubeLink: "https://www.youtube.com/@TheTharushan",
-                modLink: "https://mega.nz/file/rq5EHYQZ#EwPqV-OM5bz9aRq4nzXT2TWRr-2WrajvMPlo1xL6uhE"
-            }
-        ];
-        // =========================================================================
+<footer>
+  <p>© 2026 THE THARUSHAN · Built for the community</p>
+  <p>Download links should point to official or authorized sources. Always check files before installing.</p>
+  <p><a href="https://www.youtube.com/@TheTharushan" target="_blank" rel="noopener">YouTube Channel</a></p>
+</footer>
 
-        const defaultSiteData = JSON.parse(JSON.stringify(siteData));
+<script>
+// EDIT YOUR WEBSITE CONTENT HERE. YouTube thumbnails are detected automatically.
+let siteData = [
+  {
+    id:"gta-sa-install", title:"How to Download & Install GTA San Andreas on PC",
+    category:"tutorial", tag:"Tutorial / GTA San Andreas",
+    description:"ගේම් එක ගන්න Whatsapp channel එකට ජොයින් වෙන්න,එකේ දාලා තියෙනව මම වීඩියෝ එකක් ඒක බලන්න.",
+    youtubeLink:"https://youtu.be/HWUsv3SFUss",
+    modLink:"https://whatsapp.com/channel/0029VbDuAFO5q08hilINab47"
+  },
+  {
+    id:"gta-sa-mod-sites", title:"GTA San Andreas එකට Mods ගන්න පුළුවන් සුපිරි Websites 4ක්! 🔥",
+    category:"mod", tag:"Mod Pack",
+    description:"Amazing custom vehicle and graphics mods explained clearly in Sinhala.",
+    youtubeLink:"https://youtu.be/XmrqyjYc_jM", modLink:""
+  },
+  {
+    id:"winrar-install", title:"How to Download & Install WinRAR",
+    category:"software", tag:"Utility Guide",
+    description:"Learn how to setup WinRAR and extract RAR/ZIP mod archives without errors.",
+    youtubeLink:"https://youtu.be/TkSvt_Rkd5w", modLink:""
+  },
+  {
+    id:"gta-vc-install", title:"How to Download & Install GTA Vice City on PC",
+    category:"tutorial", tag:"Tutorial / GTA Vice City",
+    description:"GTA Vice City Download කරගන්න පල්ලෙහා තියෙන Download button එක click කරන්න. Download කරන විදිහ දන්නෙ නැත්නම් YouTube video එක ඉවර වෙනකන් බලන්න.",
+    youtubeLink:"https://www.youtube.com/@TheTharushan", modLink:""
+  },
+  {
+    id:"gta-sa-cheat-menu", title:"How to Download & Install GTA San Andreas Cheat Menu",
+    category:"mod", tag:"GTA San Andreas / Mod",
+    description:"Download the resource using the link below. Watch the tutorial to follow the installation steps.",
+    youtubeLink:"https://www.youtube.com/@TheTharushan",
+    modLink:"https://mega.nz/file/rq5EHYQZ#EwPqV-OM5bz9aRq4nzXT2TWRr-2WrajvMPlo1xL6uhE"
+  }
+];
 
-        // Unlock Admin Mode via URL (?admin=true) or Ctrl + Shift + A
-        function enableAdminMode() {
-            document.body.classList.add('admin-unlocked');
-            const savedStorage = localStorage.getItem('tharushan_pro_hub');
-            if (savedStorage) {
-                siteData = JSON.parse(savedStorage);
-                renderCards();
-            }
-        }
+const defaultSiteData = structuredClone(siteData);
+let currentCategory = "all";
 
-        if (new URLSearchParams(window.location.search).get('admin') === 'true') {
-            enableAdminMode();
-        }
-
-        document.addEventListener('keydown', (e) => {
-            if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
-                e.preventDefault();
-                enableAdminMode();
-                toggleDrawer();
-            }
-        });
-
-        let currentCategory = 'all';
-
-        function toggleDrawer() {
-            document.getElementById('linkDrawer').classList.toggle('open');
-            document.getElementById('drawerOverlay').classList.toggle('open');
-        }
-
-        function filterCategory(category, btnElement) {
-            currentCategory = category;
-            document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
-            btnElement.classList.add('active');
-            renderCards();
-        }
-
-        function renderCards() {
-            const query = document.getElementById('searchInput').value.toLowerCase();
-            const grid = document.getElementById('cardsGrid');
-            grid.innerHTML = '';
-
-            const filtered = siteData.filter(item => {
-                const matchesCategory = currentCategory === 'all' || item.category === currentCategory;
-                const matchesSearch = item.title.toLowerCase().includes(query) || 
-                                      item.description.toLowerCase().includes(query);
-                return matchesCategory && matchesSearch;
-            });
-
-            filtered.forEach((item, index) => {
-                const card = document.createElement('div');
-                card.className = 'card';
-
-                let buttonsHTML = '';
-                if (item.youtubeLink) {
-                    buttonsHTML += `<a href="${item.youtubeLink}" target="_blank" class="btn btn-youtube">▶ Watch Video</a>`;
-                }
-                if (item.modLink) {
-                    buttonsHTML += `<a href="${item.modLink}" target="_blank" class="btn btn-download">⬇ Download</a>`;
-                }
-
-                card.innerHTML = `
-                    <div>
-                        <div class="card-top">
-                            <span class="card-tag ${item.category === 'mod' ? 'highlight' : ''}">${item.tag || item.category}</span>
-                            <button class="delete-card-btn admin-only" onclick="deleteItem(${index})" title="Remove card">✕</button>
-                        </div>
-                        <h3>${item.title}</h3>
-                        <p>${item.description}</p>
-                    </div>
-                    <div class="card-buttons">
-                        ${buttonsHTML}
-                    </div>
-                `;
-                grid.appendChild(card);
-            });
-        }
-
-        function addNewItem() {
-            const title = document.getElementById('newTitle').value.trim();
-            const category = document.getElementById('newCategory').value;
-            const youtubeLink = document.getElementById('newYt').value.trim();
-            const modLink = document.getElementById('newMod').value.trim();
-            const description = document.getElementById('newDesc').value.trim();
-
-            if (!title) return alert('Please enter a title!');
-
-            const tagMap = { tutorial: 'Tutorial', mod: 'Game Mod', software: 'Software' };
-
-            siteData.unshift({
-                title,
-                category,
-                tag: tagMap[category] || 'Content',
-                description: description || 'No description provided.',
-                youtubeLink,
-                modLink
-            });
-
-            localStorage.setItem('tharushan_pro_hub', JSON.stringify(siteData));
-
-            document.getElementById('newTitle').value = '';
-            document.getElementById('newYt').value = '';
-            document.getElementById('newMod').value = '';
-            document.getElementById('newDesc').value = '';
-
-            toggleDrawer();
-            renderCards();
-        }
-
-        function deleteItem(index) {
-            siteData.splice(index, 1);
-            localStorage.setItem('tharushan_pro_hub', JSON.stringify(siteData));
-            renderCards();
-        }
-
-        function resetPreview() {
-            localStorage.removeItem('tharushan_pro_hub');
-            siteData = JSON.parse(JSON.stringify(defaultSiteData));
-            renderCards();
-            alert('Preview reset to match your live GitHub code!');
-        }
-
-        function exportData() {
-            const codeOutput = `let siteData = ${JSON.stringify(siteData, null, 4)};`;
-            navigator.clipboard.writeText(codeOutput);
-            alert('Copied! Paste this over "let siteData = [...]" in your GitHub index.html to publish your new links to everyone.');
-        }
-
-        renderCards();
-    </script>
+function getYouTubeId(url=""){
+  try{
+    const parsed = new URL(url);
+    const host = parsed.hostname.replace(/^www\./,"");
+    if(host==="youtu.be") return parsed.pathname.split("/").filter(Boolean)[0] || "";
+    if(host.endsWith("youtube.com")){
+      if(parsed.pathname==="/watch") return parsed.searchParams.get("v") || "";
+      const parts=parsed.pathname.split("/").filter(Boolean);
+      if(["embed","shorts","live"].includes(parts[0])) return parts[1] || "";
+    }
+  }catch(e){}
+  return "";
+}
+function thumbnailFor(item){
+  if(item.thumbnail && item.thumbnail.trim()) return item.thumbnail.trim();
+  const id=getYouTubeId(item.youtubeLink);
+  return id ? `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg` : "";
+}
+function safeUrl(url){
+  try{const u=new URL(url);return ["https:","http:"].includes(u.protocol)?u.href:"";}catch(e){return "";}
+}
+function makeButton(label,url,classes){
+  const clean=safeUrl(url);
+  if(!clean) return null;
+  const a=document.createElement("a");a.className=`btn ${classes}`;a.href=clean;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;return a;
+}
+function renderCards(){
+  const query=document.getElementById("searchInput").value.trim().toLowerCase();
+  const grid=document.getElementById("cardsGrid");grid.replaceChildren();
+  const filtered=siteData.filter(item=>{
+    const categoryOk=currentCategory==="all"||item.category===currentCategory;
+    const text=`${item.title||""} ${item.description||""} ${item.tag||""}`.toLowerCase();
+    return categoryOk&&text.includes(query);
+  });
+  document.getElementById("resultCount").textContent=`${filtered.length} ${filtered.length===1?"item":"items"}`;
+  if(!filtered.length){
+    const empty=document.createElement("div");empty.className="empty";
+    const strong=document.createElement("strong");strong.textContent="No results found";
+    const p=document.createElement("p");p.textContent="Try another search or choose a different category.";
+    empty.append(strong,p);grid.append(empty);return;
+  }
+  filtered.forEach(item=>{
+    const card=document.createElement("article");card.className="card";
+    const wrap=document.createElement("div");wrap.className="thumb-wrap";
+    const placeholder=document.createElement("div");placeholder.className="thumb-placeholder";
+    const placeholderText=document.createElement("div");
+    const logo=document.createElement("strong");logo.textContent="THE TARUSHAN";
+    const small=document.createElement("small");small.textContent=(item.category||"CONTENT").toUpperCase();
+    placeholderText.append(logo,small);placeholder.append(placeholderText);wrap.append(placeholder);
+    const imageUrl=thumbnailFor(item);
+    if(imageUrl){
+      const img=document.createElement("img");img.className="thumb";img.alt=`YouTube thumbnail for ${item.title||"video"}`;
+      img.loading="lazy";img.src=imageUrl;
+      img.onerror=()=>img.remove();wrap.append(img);
+    }
+    const content=document.createElement("div");content.className="card-content";
+    const top=document.createElement("div");top.className="card-top";
+    const tag=document.createElement("span");tag.className=`tag ${item.category||""}`;tag.textContent=item.tag||item.category||"Content";
+    const del=document.createElement("button");del.className="delete-card-btn";del.textContent="Delete";del.title="Remove from preview";del.onclick=()=>deleteItem(item.id);
+    top.append(tag,del);
+    const title=document.createElement("h3");title.textContent=item.title||"Untitled";
+    const desc=document.createElement("p");desc.textContent=item.description||"";
+    const buttons=document.createElement("div");buttons.className="card-buttons";
+    const yt=makeButton("▶ Watch video",item.youtubeLink,"btn-youtube");
+    const download=makeButton("↓ Download",item.modLink,"btn-download");
+    if(yt)buttons.append(yt);if(download)buttons.append(download);
+    content.append(top,title,desc,buttons);card.append(wrap,content);grid.append(card);
+  });
+}
+function filterCategory(category,button){
+  currentCategory=category;
+  document.querySelectorAll(".pill").forEach(p=>p.classList.toggle("active",p===button));
+  renderCards();
+}
+function toggleDrawer(){
+  document.getElementById("linkDrawer").classList.toggle("open");
+  document.getElementById("drawerOverlay").classList.toggle("open");
+}
+function enableAdminMode(){
+  document.body.classList.add("admin-unlocked");
+  try{const saved=localStorage.getItem("tharushan_pro_hub");if(saved){siteData=JSON.parse(saved);renderCards();}}catch(e){console.warn("Could not load saved preview",e);}
+}
+if(new URLSearchParams(location.search).get("admin")==="true") enableAdminMode();
+document.addEventListener("keydown",e=>{
+  if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==="a"){e.preventDefault();enableAdminMode();toggleDrawer();}
+  if(e.key==="Escape"){document.getElementById("linkDrawer").classList.remove("open");document.getElementById("drawerOverlay").classList.remove("open");}
+});
+function savePreview(){try{localStorage.setItem("tharushan_pro_hub",JSON.stringify(siteData));}catch(e){}}
+function addNewItem(){
+  const title=document.getElementById("newTitle").value.trim();
+  if(!title){alert("Please enter a title.");return;}
+  const category=document.getElementById("newCategory").value;
+  const tags={tutorial:"Tutorial",mod:"Game Mod",software:"Software & Tools"};
+  siteData.unshift({
+    id:`item-${Date.now()}`,title,category,tag:tags[category]||"Content",
+    youtubeLink:document.getElementById("newYt").value.trim(),
+    thumbnail:document.getElementById("newThumb").value.trim(),
+    modLink:document.getElementById("newMod").value.trim(),
+    description:document.getElementById("newDesc").value.trim()||"No description provided."
+  });
+  savePreview();
+  ["newTitle","newYt","newThumb","newMod","newDesc"].forEach(id=>document.getElementById(id).value="");
+  toggleDrawer();renderCards();
+}
+function deleteItem(id){
+  siteData=siteData.filter(item=>item.id!==id);savePreview();renderCards();
+}
+function resetPreview(){
+  localStorage.removeItem("tharushan_pro_hub");siteData=structuredClone(defaultSiteData);renderCards();alert("Preview reset to the original website data.");
+}
+function exportData(){
+  const output="let siteData = "+JSON.stringify(siteData,null,2)+";";
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(output).then(()=>alert("Copied! Replace the let siteData = [...] section in your index.html with the copied code, then commit to GitHub.")).catch(()=>showExport(output));
+  }else showExport(output);
+}
+function showExport(value){
+  const w=window.open("","_blank");if(!w){alert("Allow pop-ups to view the exported data.");return;}
+  const pre=w.document.createElement("pre");pre.textContent=value;pre.style.cssText="white-space:pre-wrap;word-break:break-word;padding:20px;font:13px monospace";w.document.body.append(pre);
+}
+renderCards();
+</script>
 </body>
 </html>
