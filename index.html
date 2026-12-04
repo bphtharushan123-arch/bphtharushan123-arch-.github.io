@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080b12">
+<meta name="theme-color" content="#071326">
 <title>THE TARUSHAN // DOWNLOAD HUB</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -105,12 +105,62 @@ footer a{color:var(--accent);text-decoration:none}
  .pill{padding:10px 7px}.search{max-width:none}
  .grid{grid-template-columns:1fr;gap:15px}
 }
+
+/* THE THARUSHAN channel identity: navy + electric blue + crimson + white */
+:root{
+  --bg:#071326;--surface:#0c1d35;--surface2:#122b4a;--card:#102744;
+  --line:rgba(151,190,235,.18);--text:#f7f9ff;--muted:#a8bad2;
+  --accent:#f04463;--accent2:#49a9ff;--danger:#ff637d;
+}
+body{
+ background:
+  radial-gradient(ellipse at 50% -18%,rgba(37,119,206,.34),transparent 52%),
+  radial-gradient(circle at 100% 55%,rgba(240,68,99,.12),transparent 34%),
+  linear-gradient(145deg,#061124,#081a32 55%,#071326);
+}
+.brand-mark{
+ background:linear-gradient(135deg,#f04463 0%,#e73558 42%,#318fe8 100%);
+ color:#fff;font-size:18px;letter-spacing:-2px;border:1px solid rgba(255,255,255,.25);
+ box-shadow:0 8px 28px rgba(240,68,99,.2),0 0 22px rgba(73,169,255,.12);
+}
+.brand-name span{color:#f04463}
+.btn:hover{border-color:rgba(73,169,255,.55)}
+.btn-primary{background:linear-gradient(100deg,#ef3d60,#d92f58);color:#fff;border-color:#ef3d60}
+.btn-primary:hover{background:linear-gradient(100deg,#ff5574,#e33d66);box-shadow:0 8px 24px rgba(240,68,99,.25)}
+.hero{
+ background:linear-gradient(120deg,rgba(16,48,83,.96),rgba(10,28,53,.94) 58%,rgba(54,22,47,.65));
+ border-color:rgba(106,171,239,.22);
+}
+.hero:before{background:rgba(73,169,255,.17)}
+.hero:after{background:rgba(240,68,99,.15)}
+.eyebrow{border-color:rgba(73,169,255,.32);background:rgba(73,169,255,.09);color:#8ccaff}
+.live-dot{background:#f04463;box-shadow:0 0 12px #f04463}
+.hero h1 span{background:linear-gradient(90deg,#ffffff 0%,#71bdff 48%,#ff526f 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.controls{background:rgba(10,29,53,.9);border-color:rgba(124,174,226,.2)}
+.pill.active{color:#fff;background:linear-gradient(100deg,#ed3c60,#d52d56);box-shadow:0 5px 18px rgba(240,68,99,.2)}
+.search input{background:#07172b}
+.search input:focus{border-color:#49a9ff;box-shadow:0 0 0 3px rgba(73,169,255,.1)}
+.card{background:linear-gradient(155deg,rgba(17,48,82,.98),rgba(10,28,51,.99))}
+.card:hover{border-color:rgba(73,169,255,.48);box-shadow:0 20px 45px rgba(0,0,0,.32),0 0 24px rgba(73,169,255,.08)}
+.thumb-wrap{background:linear-gradient(135deg,#153e68,#172b50 55%,#3b1937)}
+.thumb-placeholder{background:radial-gradient(circle at 75% 20%,rgba(73,169,255,.28),transparent 36%),radial-gradient(circle at 15% 90%,rgba(240,68,99,.22),transparent 40%),linear-gradient(135deg,#123b67,#102849 58%,#361c3a)}
+.tag{color:#8fcaff;background:rgba(73,169,255,.1);border-color:rgba(73,169,255,.24)}
+.tag.mod{color:#ff9caf;background:rgba(240,68,99,.1);border-color:rgba(240,68,99,.24)}
+.tag.software{color:#d4e7ff;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18)}
+.btn-youtube{background:#e93457;border-color:#e93457;color:#fff}
+.btn-youtube:hover{background:#ff496b;border-color:#ff496b}
+.btn-download{background:rgba(73,169,255,.1);border-color:rgba(73,169,255,.25)}
+.drawer{background:#0b1d34}
+.field input,.field select,.field textarea{background:#071326}
+footer{border-color:rgba(151,190,235,.16)}
+footer a{color:#78bdff}
+
 </style>
 </head>
 <body>
 <header class="site-header">
   <a class="brand" href="#">
-    <div class="brand-mark">T</div>
+    <div class="brand-mark">TT</div>
     <div class="brand-name">THE <span>THARUSHAN</span></div>
   </a>
   <div class="header-actions">
@@ -256,9 +306,29 @@ function renderCards(){
     placeholderText.append(logo,small);placeholder.append(placeholderText);wrap.append(placeholder);
     const imageUrl=thumbnailFor(item);
     if(imageUrl){
-      const img=document.createElement("img");img.className="thumb";img.alt=`YouTube thumbnail for ${item.title||"video"}`;
-      img.loading="lazy";img.src=imageUrl;
-      img.onerror=()=>img.remove();wrap.append(img);
+      const img=document.createElement("img");
+      img.className="thumb";
+      img.alt=`YouTube thumbnail for ${item.title||"video"}`;
+      img.loading="lazy";
+      // Try YouTube's image host first, then alternate thumbnail hosts/qualities.
+      const videoId=getYouTubeId(item.youtubeLink);
+      const candidates = item.thumbnail && item.thumbnail.trim()
+        ? [item.thumbnail.trim()]
+        : videoId
+          ? [
+              `https://img.youtube.com/vi/${encodeURIComponent(videoId)}/hqdefault.jpg`,
+              `https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/hqdefault.jpg`,
+              `https://i3.ytimg.com/vi/${encodeURIComponent(videoId)}/mqdefault.jpg`
+            ]
+          : [];
+      let candidateIndex=0;
+      img.onerror=()=>{
+        candidateIndex++;
+        if(candidateIndex<candidates.length) img.src=candidates[candidateIndex];
+        else img.remove();
+      };
+      img.src=candidates[candidateIndex];
+      wrap.append(img);
     }
     const content=document.createElement("div");content.className="card-content";
     const top=document.createElement("div");top.className="card-top";
